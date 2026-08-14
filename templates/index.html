@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Style — Personal Outfit Advisor</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <span class="logo-mark">✦</span>
+            <span>AI STYLE</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#how-it-works">How It Works</a>
+            <a href="#about">About</a>
+        </div>
+
+    </nav>
+
+
+    <main>
+
+        <!-- ================= HERO ================= -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="badge">
+                    <span class="pulse"></span>
+                    AI-POWERED PERSONAL STYLING
+                </div>
+
+                <h1>
+                    Discover the colors
+                    <span>that suit you.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Upload a clear photo and let our AI analyze
+                    your appearance to create a personalized
+                    outfit color recommendation.
+                </p>
+
+
+                <!-- ================= ERROR ================= -->
+
+                {% if error %}
+
+                <div class="error-box">
+
+                    <div class="error-icon">
+                        !
+                    </div>
+
+                    <div>
+                        <strong>Photo not suitable</strong>
+
+                        <p>
+                            {{ error }}
+                        </p>
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+
+                <!-- ================= UPLOAD CARD ================= -->
+
+                <div class="upload-card">
+
+                    <!-- CHOOSE PHOTO FIRST -->
+
+                    <label
+                        for="imageInput"
+                        class="upload-button">
+
+                        Choose Photo
+
+                    </label>
+
+
+                    <!-- ARROW UNDER CHOOSE PHOTO -->
+
+                    <div class="upload-icon">
+                        ↑
+                    </div>
+
+
+                    <h2>
+                        Upload your photo
+                    </h2>
+
+
+                    <p>
+                        Use a clear photo where your face is visible.
+                    </p>
+
+
+                    <form
+                        method="POST"
+                        action="/"
+                        enctype="multipart/form-data"
+                        id="uploadForm">
+
+
+                        <input
+                            type="file"
+                            id="imageInput"
+                            name="image"
+                            accept="image/jpeg,image/png,image/webp"
+                            hidden
+                            required
+                        >
+
+
+                        <!-- FILE NAME -->
+
+                        <p
+                            class="file-name"
+                            id="fileName">
+
+                            JPG, PNG or WEBP
+
+                        </p>
+
+
+                        <!-- IMAGE PREVIEW -->
+
+                        <div
+                            class="preview-container"
+                            id="previewContainer">
+
+                            <img
+                                id="imagePreview"
+                                alt="Photo preview">
+
+                        </div>
+
+
+                        <!-- ANALYZE BUTTON -->
+
+                        <button
+                            type="submit"
+                            class="analyze-button"
+                            id="analyzeButton">
+
+                            Analyze My Style
+
+                            <span>→</span>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= RESULT ================= -->
+
+        {% if result %}
+
+        <section class="result-section">
+
+            <div class="result-container">
+
+
+                <!-- RESULT TITLE -->
+
+                <div class="section-heading result-heading">
+
+                    <span class="section-label">
+                        YOUR AI LOOK
+                    </span>
+
+                    <h2>
+                        A palette created
+                        <span>for you.</span>
+                    </h2>
+
+                </div>
+
+
+                <!-- ANALYSIS INFORMATION -->
+
+                <div class="analysis-grid">
+
+                    <div class="analysis-card">
+
+                        <span>
+                            SKIN TONE
+                        </span>
+
+                        <strong>
+                            {{ result.skin_tone }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="analysis-card">
+
+                        <span>
+                            HAIR COLOR
+                        </span>
+
+                        <strong>
+                            {{ result.hair_color }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RECOMMENDED OUTFIT -->
+
+                <div class="outfit-card">
+
+
+                    <div class="outfit-header">
+
+                        <div>
+
+                            <span class="section-label">
+                                RECOMMENDED OUTFIT
+                            </span>
+
+                            <h3>
+                                Your color combination
+                            </h3>
+
+                        </div>
+
+
+                        <div class="ai-badge">
+                            ✦ AI MATCH
+                        </div>
+
+                    </div>
+
+
+                    <!-- COLOR PALETTE -->
+
+                    <div class="color-grid">
+
+
+                        <!-- SHIRT -->
+
+                        <div class="color-card">
+
+                            <div
+                                class="color-preview"
+                                data-color="{{ result.shirt_hex }}">
+                            </div>
+
+
+                            <div class="color-info">
+
+                                <span>
+                                    SHIRT
+                                </span>
+
+                                <strong>
+                                    {{ result.shirt }}
+                                </strong>
+
+                                <small>
+                                    {{ result.shirt_hex }}
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- BOTTOM -->
+
+                        <div class="color-card">
+
+                            <div
+                                class="color-preview"
+                                data-color="{{ result.bottom_hex }}">
+                            </div>
+
+
+                            <div class="color-info">
+
+                                <span>
+                                    BOTTOM
+                                </span>
+
+                                <strong>
+                                    {{ result.bottom }}
+                                </strong>
+
+                                <small>
+                                    {{ result.bottom_hex }}
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- SHOES -->
+
+                        <div class="color-card">
+
+                            <div
+                                class="color-preview"
+                                data-color="{{ result.shoes_hex }}">
+                            </div>
+
+
+                            <div class="color-info">
+
+                                <span>
+                                    SHOES
+                                </span>
+
+                                <strong>
+                                    {{ result.shoes }}
+                                </strong>
+
+                                <small>
+                                    {{ result.shoes_hex }}
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EXPLANATION -->
+
+                    <div class="recommendation-message">
+
+                        <div class="message-icon">
+                            ✦
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Why this combination?
+                            </strong>
+
+                            <p>
+                                This outfit was generated using
+                                your detected skin tone and hair
+                                color to create a coordinated
+                                color palette.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TRY ANOTHER LOOK -->
+
+                <div class="again-section">
+
+                    <p>
+                        Want another suitable combination?
+                    </p>
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+
+                        Try Another Look
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- ================= HOW IT WORKS ================= -->
+
+        <section
+            class="how-section"
+            id="how-it-works">
+
+
+            <div class="section-heading">
+
+                <span class="section-label">
+                    THE PROCESS
+                </span>
+
+                <h2>
+                    Your style,
+                    <span>analyzed intelligently.</span>
+                </h2>
+
+            </div>
+
+
+            <div class="process-grid">
+
+
+                <div class="process-card">
+
+                    <div class="process-number">
+                        01
+                    </div>
+
+                    <h3>
+                        Upload
+                    </h3>
+
+                    <p>
+                        Provide a clear photo
+                        with your face visible.
+                    </p>
+
+                </div>
+
+
+                <div class="process-card">
+
+                    <div class="process-number">
+                        02
+                    </div>
+
+                    <h3>
+                        Analyze
+                    </h3>
+
+                    <p>
+                        Our system analyzes
+                        visual characteristics
+                        from your photo.
+                    </p>
+
+                </div>
+
+
+                <div class="process-card">
+
+                    <div class="process-number">
+                        03
+                    </div>
+
+                    <h3>
+                        Recommend
+                    </h3>
+
+                    <p>
+                        Receive a personalized
+                        outfit color combination.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ABOUT ================= -->
+
+        <section
+            class="about-section"
+            id="about">
+
+
+            <div class="about-content">
+
+                <span class="section-label">
+                    ABOUT AI STYLE
+                </span>
+
+                <h2>
+                    Personal styling,
+                    <span>powered by technology.</span>
+                </h2>
+
+                <p>
+                    AI Style combines computer vision
+                    and an intelligent recommendation
+                    engine to analyze visual characteristics
+                    and suggest coordinated outfit colors.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="footer-logo">
+            ✦ AI STYLE
+        </div>
+
+        <p>
+            AI-powered personal outfit
+            color recommendation.
+        </p>
+
+        <span>
+            BCA Project
+        </span>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
